@@ -1,0 +1,62 @@
+{
+  "arrow": {
+    "file": "arrow.cur",
+    "role": "Arrow"
+  },
+  "busy": {
+    "file": "busy.ani",
+    "role": "Wait"
+  },
+  "work": {
+    "file": "work.ani",
+    "role": "AppStarting"
+  },
+  "text": {
+    "file": "text.cur",
+    "role": "IBeam"
+  },
+  "cross": {
+    "file": "cross.cur",
+    "role": "Crosshair"
+  },
+  "pen": {
+    "file": "pen.cur",
+    "role": "NWPen"
+  },
+  "hand": {
+    "file": "hand.cur",
+    "role": "Hand"
+  },
+  "unavailable": {
+    "file": "unavailable.cur",
+    "role": "No"
+  },
+  "help": {
+    "file": "help.cur",
+    "role": "Help"
+  },
+  "move": {
+    "file": "move.cur",
+    "role": "SizeAll"
+  },
+  "size_ns": {
+    "file": "size_ns.cur",
+    "role": "SizeNS"
+  },
+  "size_ew": {
+    "file": "size_ew.cur",
+    "role": "SizeWE"
+  },
+  "size_nwse": {
+    "file": "size_nwse.cur",
+    "role": "SizeNWSE"
+  },
+  "size_nesw": {
+    "file": "size_nesw.cur",
+    "role": "SizeNESW"
+  },
+  "up": {
+    "file": "up.cur",
+    "role": "UpArrow"
+  }
+}
