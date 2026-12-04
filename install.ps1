@@ -55,7 +55,7 @@ Copy-Item (Join-Path $srcCursors '*.cur')        $InstallDir -Force
 Copy-Item (Join-Path $srcCursors '*.ani')        $InstallDir -Force
 Copy-Item (Join-Path $srcCursors 'cursors.json') $InstallDir -Force
 
-$glowFiles = @('GlowOverlay.cs', 'glow-overlay.ps1', 'start-glow.ps1', 'start-glow.vbs', 'stop-glow.ps1', 'glow-launch.cmd')
+$glowFiles = @('GlowOverlay.cs', 'glow-overlay.ps1', 'start-glow.ps1', 'start-glow.vbs', 'stop-glow.ps1')
 foreach ($f in $glowFiles) {
     Copy-Item (Join-Path $srcGlow $f) $dstGlow -Force
 }

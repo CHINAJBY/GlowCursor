@@ -33,7 +33,9 @@ Windows 系统光标位图被硬性限制在 `SM_CXCURSOR × SM_CYCURSOR`（32 D
 GlowCursor/
 ├── install.ps1              # 一键安装：部署文件、应用系统指针方案、启动光晕并添加开机自启
 ├── uninstall.ps1            # 一键卸载：停止光晕、移除开机自启、恢复 Windows 默认指针
-├── cursors/                 # 15 套自定义鼠标指针资源与映射清单
+├── docs/
+│   └── LESSONS_LEARNED.md   # 多轮视觉标定与 Windows 底层开发踩坑经验总结
+├── cursors/                 # 15 套自定义鼠标指针皮肤包与映射清单
 │   ├── cursors.json         # 指针文件与 Windows 注册表角色映射表
 │   ├── arrow.cur            # 正常选择 (Arrow)
 │   ├── hand.cur             # 链接选择 (Hand)
@@ -52,8 +54,7 @@ GlowCursor/
     ├── glow-overlay.ps1     # 编译并运行光晕叠加层的主入口（支持参数微调与自检）
     ├── start-glow.ps1       # 后台分离启动 + 开机自启快捷方式安装/卸载
     ├── start-glow.vbs       # 无控制台黑框的 WScript 启动桥接
-    ├── stop-glow.ps1        # 优雅停止脚本（写入 _glow.stop 触发安全销毁）
-    └── glow-launch.cmd      # Windows 任务计划程序兼容启动包装器
+    └── stop-glow.ps1        # 优雅停止脚本（写入 _glow.stop 触发安全销毁）
 ```
 
 ---
@@ -105,7 +106,7 @@ powershell -ExecutionPolicy Bypass -File .\glow-overlay.ps1 -CapturePath .\halo.
 | `-CoreFrac` | `0.453` | 箭头暗核占光标画布的比例 |
 | `-AlphaScale` | `1.0` | 整体透明度缩放系数（如 `0.8` 变淡、`1.2` 变浓） |
 | `-PollHz` | `240` | 鼠标位置轮询刷新率（Hz） |
-| `-NoLog` | 关闭 | 禁用 `_glow.log` 运行日志写入（**长期开机常驻建议开启**，避免日志文件随时间累积变大） |
+| `-EnableLog` | 关闭 | 调试用：开启 `_glow.log` 日志记录（超过 5 MB 启动时自动截断） |
 
 ### 一键卸载
 
@@ -119,6 +120,11 @@ powershell -ExecutionPolicy Bypass -File .\uninstall.ps1 -RemoveFiles
 
 ---
 
+## 迭代经验与避坑记录
+
+关于为什么不能把光晕直接画进 `.cur`、色彩与径向衰减曲线的三轮实测标定、防闪烁/防分离/防 `.ani` 晃动以及 Windows 底层开发踩坑，详见：
+- [docs/LESSONS_LEARNED.md](docs/LESSONS_LEARNED.md)
+
 ## 注意事项
-- `_glow.log` 默认会周期性记录帧率与锚点采样日志；如果长期后台常驻，可在 `start-glow.vbs` 启动命令中追加 `-NoLog` 以避免日志文件持续增长。
+- 正式版默认**静默运行、不写磁盘日志**，无持续 I/O 开销；需要排障时可手动传入 `-EnableLog` 运行 `glow-overlay.ps1`。
 - 本项目使用 Windows PowerShell 5.1（而非 PowerShell 7 / .NET Core），`start-glow.vbs` 已硬编码绝对路径指向系统自带的 `powershell.exe`，无需额外安装运行时依赖。
